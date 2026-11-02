@@ -1,6 +1,6 @@
 ---
 name: soil-teaching-slides
-description: Turn teaching materials into SOIL-style instructional slide plans, PPTX decks, or offline HTML presentations. Use when the user asks for teaching slides, instructional decks, SOIL slide planning, editable PPTX, ChatGPT Image 2/image-first PPTX, browser-based or HTML slides, page-by-page slide plans, YAML-driven slide style, hand-drawn teaching diagrams, or converting lesson materials into slides. Always produce a text-only page-by-page plan for confirmation before generating final slide assets.
+description: Transform teaching materials into SOIL instructional slide plans, editable PPTX, or offline HTML. Use when planning or creating teaching slides; require confirmation of the core concept, teaching context, page plan, and output mode before production.
 ---
 # SOIL Teaching Slides
 
@@ -10,52 +10,69 @@ Work in Traditional Chinese by default for Taiwan education contexts.
 
 ## Core Rule
 
-Always begin with a text-only, page-by-page teaching slide plan. Stop and wait for user confirmation before generating images, PPTX files, HTML decks, or final slide assets.
+Run the four confirmation gates below in order. Stop after each gate and wait for the user's response before continuing. Do not combine or skip gates.
 
-If the user provides a YAML/style definition, treat it as the visual source of truth for style, but keep SOIL page role and structure as the source of truth for layout decisions.
+1. **Core concept:** Analyze the source material and present the proposed core concept, supporting concepts, likely misconceptions, essential facts, and the distinction between slide content and spoken explanation. Ask the user to confirm or correct this analysis. Do not arrange the teaching context yet.
+2. **Teaching context:** Use only the confirmed core concept to arrange the learning journey, usually through motivation, attention, and action. Present the proposed sequence and ask the user to confirm or revise it. Do not create the slide plan yet.
+3. **Slide plan:** Use the confirmed concept and teaching context to create the text-only page-by-page plan. Apply SOIL cognitive editing before showing the plan. Ask the user to approve or revise the final plan, then stop.
+4. **Output mode:** Only after the user approves the slide plan, ask them to confirm A, B, or C. If they named a mode earlier, show it as the proposed selection and ask them to confirm or change it here. If they choose C and have not specified a visual style, offer the available style choices with this mode question; no preference means the approved Structured Teaching default. Do not begin mode-specific production until the user confirms the mode.
 
-Default visual architecture:
+Read references/soil-engine-prompts.md for reusable prompts for the content-positioning and confirmation stages. Work in Traditional Chinese by default for Taiwan education contexts.
 
-- Mode A uses the user's old `黑白手繪教學圖解風` v2.1 template and YAML. Read `references/soil-handdrawn-style-v2.yaml` as the canonical style source and `references/handdrawn-soil-style.md` as its compact operational guide.
-- Mode B is an independent editable large-text system. Never import Mode B typography, page chrome, title treatment, or no-footer rule into Mode A.
-- Mode C is an independent offline HTML system. Reuse the approved SOIL teaching structure, but do not inherit the fixed visual system of A or B unless the user explicitly requests it. Before building, ask the user to choose a visual style unless they already supplied one. If they have no preference or do not answer the style part of the confirmation, use the approved default Structured Teaching style defined in `references/html-style-selection.md`.
-- Override a mode's default only when the user explicitly supplies another template, brand system, or visual style for that mode.
+## Visual Architecture
+
+If the user supplies a YAML or style definition, treat it as the visual source of truth for style while using SOIL page roles and teaching structure to make layout decisions.
+
+- Mode A uses the black-and-white hand-drawn teaching diagram style by default. Read references/soil-handdrawn-style-v2.yaml as the canonical style source and references/handdrawn-soil-style.md as its compact execution guide.
+- Mode B is an independent editable large-text system. Do not import its typography, page chrome, title treatment, or no-footer rule into Mode A.
+- Mode C is an independent offline HTML system. Reuse the approved SOIL teaching structure, but do not inherit the fixed visual systems of Modes A or B unless the user explicitly asks. Resolve the visual style at Gate 4 after the slide plan is approved. If the user has no preference, use the approved Structured Teaching default in references/html-style-selection.md.
+- Override a mode default only when the user explicitly supplies another template, brand system, or visual style for that mode.
 
 ## Output Modes
 
-Offer these modes after the user confirms the plan, unless the user already chose one:
+After the slide plan is approved, ask the user to confirm one of these modes:
 
-- A. Image-first PPTX: generate one full-slide 16:9 image per page, then package the images into a PPTX. Slide text is not expected to be editable.
-- B. Editable PPTX: default to the approved v8 pure-text style and build the deck with editable native text boxes, shapes, lines, tables, and diagrams. Do not add images unless the user explicitly requests them.
-- C. Offline HTML presentation: create a browser-playable 16:9 slide deck with editable HTML text and structure. Default to local HTML, CSS, JavaScript, and assets with no build step, CDN, or network dependency. Add images only when pedagogically necessary or explicitly requested.
+- **A. Image-first PPTX:** generate one full-slide 16:9 image per page, then package the images into a PPTX. Slide text is not expected to be editable.
+- **B. Editable PPTX:** default to the approved v8 pure-text style and build the deck with editable native text boxes, shapes, lines, tables, and diagrams. Do not add images unless the user explicitly requests them.
+- **C. Offline HTML presentation:** create a browser-playable 16:9 slide deck with editable HTML text and structure. Default to local HTML, CSS, JavaScript, and assets with no build step, CDN, or network dependency. Add images only when pedagogically necessary or explicitly requested.
 
-Default to mode B when the user emphasizes classroom reuse, future editing, or teacher customization. Default to mode A when the user asks for highly visual SOIL-style slides, ChatGPT Image 2, image2, image-first, direct image-generated slide text, or the default black-and-white hand-drawn teaching diagram style.
-Default to mode C when the user asks for HTML slides, browser slides, a web presentation, offline web slides, or an editable presentation that runs without PowerPoint.
+Mode recommendations are not permission to proceed. Recommend B when the user emphasizes classroom reuse, future editing, or teacher customization; A when they ask for highly visual SOIL-style slides, ChatGPT Image 2, image2, image-first, direct image-generated slide text, or the default black-and-white hand-drawn teaching diagram style; and C when they ask for HTML, browser, web, or offline slides. Still wait for explicit mode confirmation at Gate 4.
 
-## Phase 1: Slide Plan
+## Phase 1: Content Positioning and Slide Plan
 
-Prepare a reviewable slide plan, usually 8-14 slides unless the material clearly needs a different length.
+Follow references/soil-engine-prompts.md for reusable prompt details.
+
+### Gate 1: Core Concept
+
+Identify the core concept, supporting concepts, likely misconceptions, essential facts or examples, the takeaway, and what belongs on slides versus in spoken explanation. Present this analysis and ask the user to confirm or correct it. Stop until they respond.
+
+### Gate 2: Teaching Context
+
+Only after Gate 1 is confirmed, arrange the content into a learning journey, usually using motivation, attention, and action. Explain each stage's teaching purpose, likely content, learner task, approximate page share, entry, and exit. Ask the user to confirm or revise the sequence. Stop until they respond.
+
+### Gate 3: Page-by-Page Slide Plan
+
+Only after Gate 2 is confirmed, prepare a reviewable slide plan, usually 8-14 slides unless the material clearly needs a different length. Before presenting it, review the plan for cognitive load, sequence, clarity of relationships, fit between each learner task and visual structure, and whether examples or practice are needed. Make any needed edits before asking for approval.
 
 For each slide, include:
 
 - Page number and total pages
-- Course or section label. For Mode A, approve exactly one short header label per slide; keep it separate from the slide's required short labels
+- Course or section label when useful. For Mode A, approve exactly one short header label per slide, separate from the required short labels
 - Exact slide title
 - One teaching point
 - Learner task: what the learner should notice, compare, sequence, decide, or practice
 - Page role: question opener, misconception clarifier, comparison, process, cause/effect, category, practice, summary, or another clear role
 - Visual structure: comparison, flow, hierarchy, matrix, cycle, timeline, risk map, checklist, or another clear structure
 - Required short labels
-- Core takeaway or closing judgment. For Mode A, plan it as the old-style bottom reminder bar by default; for Mode B, place it inside the page structure unless the user explicitly requests a special footer
-- For Mode C, add a short deck-level style brief: selected style family, selection reason, palette direction, typography direction, motion level, and image policy. If the user did not specify a style, offer 2-4 concise choices from `references/html-style-selection.md`, put the content-based recommendation first, and include the approved default Structured Teaching option. State that no preference means the approved default.
+- Core takeaway or closing judgment, without committing to mode-specific placement
 
-End Phase 1 by asking the user to confirm, revise, reorder, add, or remove slides, and to choose output mode A, B, or C if needed. For Mode C, include the style choice in this same confirmation request rather than creating an unnecessary extra round. Do not ask again when the user already supplied an explicit visual direction.
+Ask the user to approve, revise, reorder, add, or remove slides. Do not ask for the output mode in this request. Stop until the user approves the final plan; only then ask the Gate 4 mode-confirmation question. For Mode C, include style choices with that mode question if no visual direction was provided. Do not generate prompts, images, PPTX, HTML, or other final assets before Gate 4 is confirmed.
 
 ## Phase 2A: Image-First PPTX
 
-Use this path only after the user confirms mode A.
+Use this path only after the user has approved Gates 1-3 and confirmed mode A at Gate 4.
 
-1. Apply SOIL cognitive editing to the approved slide plan.
+1. Use the slide plan that completed SOIL cognitive editing before user approval. If production would require substantive changes to approved teaching content, page order, or learner tasks, stop and obtain renewed plan approval before generating assets.
 2. Use the default `黑白手繪教學圖解風` unless the user explicitly provides a different style. If the user provides a YAML/style file, extract only durable style constraints: palette, typography tone, illustration style, layout language, emphasis rules, and final checks. Do not copy sample layouts unless the YAML explicitly says to.
 3. Generate one 16:9 full-slide image prompt per page. Each prompt must state the page role and visual structure from Phase 1.
 4. Generate one slide image per page with the image generation tool the user requested. If the user requests ChatGPT Image 2/image2, use image2-style prompts and keep the final text in the generated image when explicitly requested.
@@ -95,7 +112,7 @@ For black-and-white hand-drawn decks, use white background, black line art, gray
 
 ## Phase 2B: Editable PPTX
 
-Use this path only after the user confirms mode B.
+Use this path only after the user has approved Gates 1-3 and confirmed mode B at Gate 4.
 
 Read `references/editable-pptx-layout.md` before building. Treat `assets/mode-b-approved-reference.pptx` as the visual benchmark for spacing, hierarchy, framed-text structures, and large-text treatment only; never inherit its teaching content, wording, or fixed slide count.
 
@@ -155,14 +172,14 @@ On Windows with Microsoft PowerPoint installed, use `tests/powerpoint_smoke_test
 
 ## Phase 2C: Offline HTML Presentation
 
-Use this path only after the user confirms mode C or explicitly asks for an HTML/browser presentation.
+Use this path only after the user has approved Gates 1-3 and confirmed mode C at Gate 4.
 
 Before building, read both:
 
 - `references/html-slide-deck.md` for the file contract, template workflow, interaction rules, and QA requirements
 - `references/html-style-selection.md` for content-driven style selection when the user does not provide a visual direction
 
-1. Resolve the deck-level visual style before building. Follow an explicit user style first. Otherwise present 2-4 recommended choices as part of the Phase 1 confirmation. If the user says they have no preference, asks the agent to decide, or confirms the plan without addressing style, use the approved default Structured Teaching style. Record the decision in the style brief and do not mix competing families.
+1. Resolve the deck-level visual style after the user selects or confirms mode C at Gate 4. Follow an explicit user style first. If no visual direction was provided, offer 2-4 recommended choices with the mode-confirmation question; if the user has no preference or asks the agent to decide, use the approved default Structured Teaching style. Record the decision in the style brief and do not mix competing families.
 2. Preserve the confirmed SOIL page order, exact titles, teaching tasks, page roles, information relationships, and required labels.
 3. Copy `assets/html-deck-template/` into a new project output folder. Replace the sample slides, theme tokens, and document title with the approved content; do not edit the installed template in place.
 4. Build slides as semantic HTML with editable text. Use CSS Grid/Flexbox and inline SVG for comparison, process, hierarchy, cause/effect, timelines, checklists, and simple diagrams. Use raster images only when they materially improve understanding or the user asks for them.

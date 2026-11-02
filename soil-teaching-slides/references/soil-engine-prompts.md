@@ -2,25 +2,16 @@
 
 These prompts are adapted from the SOIL instructional presentation workflow. Use them as reusable building blocks. Replace bracketed context with the user's actual source material or prior SOIL outputs.
 
-## User Confirmation Gate
+## Sequential Confirmation Gates
 
-```text
-請先不要產生 ChatGPT Image 2 圖片提示詞、不要畫圖，也不要打包 PPTX。
+Follow these gates in order and stop for the user's response after each one.
 
-請先根據教材產出一份可供使用者審稿的「逐頁教學重點表」。使用者確認、修改或同意後，才可以進入圖片提示詞、圖片生成與 PPTX 打包。
+1. Run SOIL-1. Present the core-concept analysis and wait for confirmation or correction. Do not run SOIL-2 before confirmation.
+2. Run SOIL-2 using the confirmed SOIL-1 result. Present the teaching-context sequence and wait for confirmation or correction. Do not run SOIL-3 before confirmation.
+3. Run SOIL-3 and then SOIL-4 to draft and cognitively review the page plan before presenting it. Ask the user to approve or revise the final plan and wait.
+4. Only after plan approval, ask the user to confirm output mode A, B, or C. If a mode was named earlier, show it as the proposed selection and ask for confirmation or a change. If C is selected without a visual direction, offer style choices with this question; no preference means the approved Structured Teaching default.
 
-逐頁教學重點表必須包含：
-- 頁碼
-- 頁面標題
-- 單一教學重點
-- 學習者任務：學習者要注意、比較、排序、判斷、操作或練習什麼
-- 頁面角色：問題開場、誤解澄清、比較、流程、因果、分類、練習、總結等
-- 視覺結構：比較、流程、階層、矩陣、循環、時間線、風險圖、檢核表等
-- 必要短標籤
-- 底部提示句
-
-輸出表格後，請停下來請使用者確認是否要調整頁數、順序、標題、教學重點或頁面結構。
-```
+Do not generate image prompts, images, PPTX, HTML, or other final slide assets until Gate 4 is confirmed. If later work requires a substantive change to approved content or page order, return to the relevant gate and obtain approval again.
 
 ## SOIL-1 Concept Positioner
 
@@ -38,13 +29,15 @@ These prompts are adapted from the SOIL instructional presentation workflow. Use
 
 教學材料：
 [貼上來源內容]
+
+輸出後請詢問使用者是否確認核心概念與必要事實，並等待答覆。未獲確認前不得進入 SOIL-2。
 ```
 
 ## SOIL-2 Context Positioner
 
 ```text
 你是 SOIL 情境定位器。
-請根據 SOIL-1 的結果，把教學內容安排成一段學習旅程，而不是資料清單。請用「動機、注意、行動」三段式設計學習節奏。
+只有在使用者已確認 SOIL-1 後，才根據核准的核心概念，把教學內容安排成一段學習旅程，而不是資料清單。請用「動機、注意、行動」三段式設計學習節奏。
 
 請輸出一張表，欄位包含：
 - 階段：動機 / 注意 / 行動
@@ -56,6 +49,8 @@ These prompts are adapted from the SOIL instructional presentation workflow. Use
 - 出口：這一段結束時，學習者應能說出或做出什麼
 - 常見設計失敗：這一段最容易變成什麼無效投影片
 
+輸出教學脈絡表後，請詢問使用者是否確認此學習順序與各階段任務，並等待答覆。未獲確認前不得進入 SOIL-3。
+
 SOIL-1 結果：
 [貼上 SOIL-1]
 ```
@@ -64,7 +59,7 @@ SOIL-1 結果：
 
 ```text
 你是 SOIL 頁面建築師。
-請根據 SOIL-1 與 SOIL-2，把教學旅程轉成逐頁簡報規劃。每一頁都必須有明確教學任務，不要只是摘要內容。
+只有在使用者已確認 SOIL-1 與 SOIL-2 後，才把核准的教學旅程轉成逐頁簡報規劃草案。每一頁都必須有明確教學任務，不要只是摘要內容。草案接著交給 SOIL-4 做認知編輯，完成檢視前不要送使用者確認。
 
 每頁請輸出：
 - 頁碼
@@ -86,7 +81,7 @@ SOIL-1 結果：
 - 是否有足夠的比較、流程、因果或練習頁，而不只是資訊展示
 - 是否每頁都能說明「學生看完這頁會更懂什麼」
 
-重要：完成逐頁規劃後必須停下來，請使用者確認或修改。不得直接產生 ChatGPT Image 2 prompt、圖片或 PPTX。
+重要：SOIL-3 只產生逐頁規劃草案，交由 SOIL-4 認知編輯。此時不得請使用者確認，也不得產生圖片提示詞、圖片或簡報成品。
 
 SOIL-1 與 SOIL-2：
 [貼上前兩步結果]
@@ -95,28 +90,29 @@ SOIL-1 與 SOIL-2：
 ## SOIL-4 Cognitive Editor
 
 ```text
-你是 SOIL 認知編輯器。
-請逐頁檢查已確認或待確認的簡報規劃，降低認知負荷並提高教學清晰度。請特別注意：文字是否過密、關係是否不明、順序是否跳躍、視覺結構是否真的服務學習任務。
+你是 SOIL 認知編輯器。請在逐頁計畫送使用者確認前，檢查 SOIL-3 草案，降低認知負荷並提高教學清晰度。請特別注意：文字是否過密、關係是否不明、順序是否跳躍、視覺結構是否真的服務學習任務。
 
-每頁請輸出：
+逐頁檢查：
 - 原頁面任務
 - 主要認知風險：資訊過量、抽象跳躍、關係不明、例子不足、視覺不匹配、缺少練習等
 - 修改建議：刪除、合併、拆頁、改成圖解、加入例子、加入比較、改變順序等
 - 修正版頁面任務
 - 修正版畫面結構
-- 建議底部提示句：例如「記住：...」、「想一想：...」、「操作：...」、「警告：...」
+- 建議底部提示句
 
-若使用者尚未確認整份逐頁教學重點表，請輸出修正版 slide plan 後停下來請使用者確認。若使用者已確認，才可以進入 SOIL-5 與 SOIL-6。
+完成內部檢查後，請輸出完整的修正版逐頁簡報計畫（保留 SOIL-3 的所有欄位），並簡短說明重要的內容或順序調整。不要把內部逐項診斷全部堆給使用者。
 
-Slide plan：
-[貼上 slide plan]
+然後詢問使用者是否核准或要修改這份最終計畫，並等待答覆。未獲核准前不得進入 SOIL-5、SOIL-6 或任何簡報製作。使用者核准後，才提出 Gate 4，請使用者確認 A、B、C 模式；模式確認前仍不得製作成品。
+
+SOIL-3 草案：
+[貼上 SOIL-3]
 ```
 
 ## SOIL-5 Style Builder
 
 ```text
 你是 SOIL 視覺風格建構器。
-請根據使用者已確認的 slide plan，建立一套固定、可重複套用的教學簡報視覺系統。風格必須服務理解，不是裝飾。
+只有在使用者已核准 Gate 3 的 slide plan，並於 Gate 4 確認 Mode A 後，才建立一套固定、可重複套用的教學簡報視覺系統。風格必須服務理解，不是裝飾。此 SOIL-5 僅供 Mode A 使用。
 
 固定視覺系統：
 - 背景：純白或近白
@@ -142,7 +138,7 @@ Slide plan：
 
 ```text
 你是 SOIL 簡報導演。
-只有在使用者已明確確認逐頁 slide plan 後，才可以執行本步驟。若尚未確認，請停止並要求使用者先確認逐頁教學重點表。
+只有在使用者已明確確認逐頁 slide plan 並於 Gate 4 確認 Mode A 後，才可以執行本步驟。若任一項尚未確認，請停止並等待確認。此 SOIL-6 僅供 Mode A 使用。
 
 請根據已確認的 slide plan 與 SOIL-5 視覺系統，生成可直接交給 ChatGPT Image 2 的逐頁圖片提示詞，並規劃後續包裝成 PPTX 的檢查清單。
 

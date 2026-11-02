@@ -1,4 +1,4 @@
 interface:
   display_name: "SOIL Teaching Slides"
   short_description: "Build SOIL slide plans and A, B, or C presentation decks."
-  default_prompt: "Use $soil-teaching-slides to turn my teaching material into a SOIL slide plan and, after I confirm it, an image-first, editable PPTX, or offline HTML deck."
+  default_prompt: "Use $soil-teaching-slides to turn my teaching materials into a SOIL presentation, guiding me through separate approvals for the core concept, teaching context, slide plan, and A/B/C mode before production."

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-02 — Staged Confirmation Workflow
+
+- Replaced the single plan checkpoint with separate approvals for the core concept, teaching context, page-by-page plan, and A/B/C output mode.
+- Moved SOIL cognitive editing before page-plan approval and require confirmed mode before production.
+- Aligned Mode C style selection, README workflow, and skill invocation metadata with the new sequence.
+
 ## 2026-10-11 — SOIL Teaching Skill B Mode Quality Enhancement
 
 - Added B-only teaching-sequence guidance for prior knowledge, learner predictions, evidence, conceptual formalization, and transfer; cognitive conflict remains optional.
